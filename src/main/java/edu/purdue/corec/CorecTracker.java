@@ -10,7 +10,7 @@ import java.util.List;
  * Main entry point for the Purdue CoRec Tracker application.
  *
  * @author Jerin
- * @version 1.0
+ * @version 5.0
  */
 public class CorecTracker {
 
@@ -71,6 +71,11 @@ public class CorecTracker {
             }
 
             System.out.println("\nTotal facilities: " + facilities.size());
+            // displays occupancy rankings.
+            AnalyticsManager analytics = new AnalyticsManager();
+
+            analytics.showBusiestFacilities();
+            analytics.showQuietestFacilities();
 
             if (!facilities.isEmpty()) {
                 System.out.println("Last update: "

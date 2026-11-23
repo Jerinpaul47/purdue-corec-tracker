@@ -10,12 +10,12 @@ import java.time.LocalDateTime;
  */
 public class Facility {
 
-    private int id;
-    private String name;
-    private int currentOccupancy;
-    private int capacity;
-    private boolean closed;
-    private LocalDateTime lastUpdated;
+    private final int id;
+    private final String name;
+    private final int currentOccupancy;
+    private final int capacity;
+    private final boolean closed;
+    private final LocalDateTime lastUpdated;
 
     /**
      * Creates a facility with its occupancy information.
