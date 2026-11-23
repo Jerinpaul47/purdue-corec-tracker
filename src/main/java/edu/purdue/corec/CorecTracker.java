@@ -1,5 +1,6 @@
 package edu.purdue.corec;
 
+import java.sql.SQLException;
 import java.io.IOException;
 import java.net.URI;
 import java.time.format.DateTimeFormatter;
@@ -35,6 +36,14 @@ public class CorecTracker {
             List<Facility> facilities = api.fetchFacilities(
                     URI.create(API_URL)
             );
+            // Save the latest occupancy readings to the database.
+            DatabaseManager database = new DatabaseManager();
+
+            database.createTable();
+            database.saveReadings(facilities);
+
+            System.out.println("\nSaved " + facilities.size()
+                    + " facility readings to SQLite.");
 
             DateTimeFormatter formatter =
                     DateTimeFormatter.ofPattern("MMM dd, hh:mm a");
@@ -75,6 +84,9 @@ public class CorecTracker {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             System.out.println("The API request was interrupted.");
+        }
+        catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
         }
     }
 }
