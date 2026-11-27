@@ -1,6 +1,8 @@
+
 package edu.purdue.corec;
 
 import java.sql.SQLException;
+import java.util.Scanner;
 import java.io.IOException;
 import java.net.URI;
 import java.time.format.DateTimeFormatter;
@@ -10,7 +12,7 @@ import java.util.List;
  * Main entry point for the Purdue CoRec Tracker application.
  *
  * @author Jerin
- * @version 5.0
+ * @version 6.0
  */
 public class CorecTracker {
 
@@ -36,6 +38,7 @@ public class CorecTracker {
             List<Facility> facilities = api.fetchFacilities(
                     URI.create(API_URL)
             );
+
             // Save the latest occupancy readings to the database.
             DatabaseManager database = new DatabaseManager();
 
@@ -51,7 +54,9 @@ public class CorecTracker {
             System.out.printf("%-30s %-15s %-10s%n",
                     "FACILITY", "OCCUPANCY", "STATUS");
 
-            System.out.println("----------------------------------------------------------");
+            System.out.println(
+                    "----------------------------------------------------------"
+            );
 
             for (Facility facility : facilities) {
 
@@ -70,28 +75,77 @@ public class CorecTracker {
                         status);
             }
 
-            System.out.println("\nTotal facilities: " + facilities.size());
-            // displays occupancy rankings.
+            System.out.println(
+                    "\nTotal facilities: " + facilities.size()
+            );
+
+            // Display occupancy rankings.
             AnalyticsManager analytics = new AnalyticsManager();
 
             analytics.showBusiestFacilities();
             analytics.showQuietestFacilities();
 
+            // Allow the user to view historical facility readings.
+            Scanner scanner = new Scanner(System.in);
+
+            System.out.println(
+                    "\nEnter a facility name to view its history:"
+            );
+
+            String facilityName = scanner.nextLine();
+
+            HistoryManager history = new HistoryManager();
+            history.showFacilityHistory(facilityName);
+
+            // Display average occupancy across all saved readings.
+            AverageOccupancyManager averageManager =
+                    new AverageOccupancyManager();
+
+            averageManager.showAverageOccupancy();
+
+            // Display the last API update time.
             if (!facilities.isEmpty()) {
                 System.out.println("Last update: "
-                        + facilities.get(0).getLastUpdated().format(formatter));
+                        + facilities.get(0)
+                        .getLastUpdated()
+                        .format(formatter));
+            }
+
+            // Ask whether to start automatic data collection.
+            System.out.println();
+            System.out.println(
+                    "Start automatic data collection? (yes/no)"
+            );
+
+            String choice = scanner.nextLine();
+
+            if (choice.equalsIgnoreCase("yes")) {
+                CollectionScheduler scheduler =
+                        new CollectionScheduler();
+
+                scheduler.startCollection();
+            } else {
+                System.out.println(
+                        "Automatic data collection was not started."
+                );
             }
 
         } catch (IOException e) {
-            System.out.println("Could not retrieve Purdue facility data.");
+            System.out.println(
+                    "Could not retrieve Purdue facility data."
+            );
             System.out.println("Error: " + e.getMessage());
 
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            System.out.println("The API request was interrupted.");
-        }
-        catch (SQLException e) {
-            System.out.println("Database error: " + e.getMessage());
+            System.out.println(
+                    "The API request was interrupted."
+            );
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Database error: " + e.getMessage()
+            );
         }
     }
 }
