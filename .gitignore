@@ -1,0 +1,8 @@
+# IntelliJ project files
+.idea/
+
+# Maven build output
+target/
+
+# Local SQLite databases
+*.db
