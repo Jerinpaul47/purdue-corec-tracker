@@ -217,3 +217,11 @@ The planning and design materials for this project include:
 ## Author
 
 Jerin Paul  
+
+#additional note for commit history
+Commit	author date
+7f691c2	Nov 20, 4:04 PM
+3c23172	Nov 22, 6:20 PM
+608fafb	Nov 23, 6:59 PM
+eab397c	Nov 26, 10:19 PM
+3f94068	Nov 27, 6:02 AM
